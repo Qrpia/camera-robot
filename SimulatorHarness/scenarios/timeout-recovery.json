@@ -1,0 +1,22 @@
+{
+  "name": "timeout-recovery",
+  "cameraListenIp": "127.0.0.1",
+  "cameraListenPort": 18500,
+  "bridgeListenIp": "127.0.0.1",
+  "bridgeListenPort": 12021,
+  "cameraScript": [
+    { "action": "expect_from_bridge", "expectRegex": "^PW,1,6$" },
+    { "action": "delay", "delayMs": 9000 },
+    { "action": "expect_from_bridge", "expectRegex": "^PW,1,6$" },
+    { "action": "send_to_bridge", "data": "PW\r" },
+    { "action": "send_to_bridge", "data": "+12.345\r" }
+  ],
+  "robotScript": [
+    { "action": "connect" },
+    { "action": "send_to_bridge", "data": "Offset1_Request\n" },
+    { "action": "delay", "delayMs": 9500 },
+    { "action": "reconnect" },
+    { "action": "send_to_bridge", "data": "Offset1_Request\n" },
+    { "action": "expect_from_bridge", "expectRegex": "^\\(0\\.012345\\)$" }
+  ]
+}

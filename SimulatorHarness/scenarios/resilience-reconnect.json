@@ -1,0 +1,25 @@
+{
+  "name": "resilience-reconnect",
+  "cameraListenIp": "127.0.0.1",
+  "cameraListenPort": 18500,
+  "bridgeListenIp": "127.0.0.1",
+  "bridgeListenPort": 12021,
+  "cameraScript": [
+    { "action": "expect_from_bridge", "expectRegex": "^PW,1,6$" },
+    { "action": "send_to_bridge", "data": "PW\r" },
+    { "action": "send_to_bridge", "data": "+12.345\r" },
+    { "action": "expect_from_bridge", "expectRegex": "^PW,1,4$" },
+    { "action": "send_to_bridge", "data": "PW\r" },
+    { "action": "send_to_bridge", "data": "+1.111 -2.222\r" }
+  ],
+  "robotScript": [
+    { "action": "connect" },
+    { "action": "send_to_bridge", "data": "Offset1_Request\n" },
+    { "action": "expect_from_bridge", "expectRegex": "^\\(0\\.012345\\)$" },
+    { "action": "disconnect", "delayMs": 150 },
+    { "action": "reconnect", "delayMs": 300 },
+    { "action": "send_to_bridge", "data": "Start_Measurement\n" },
+    { "action": "send_to_bridge", "data": "Gap_Width\n" },
+    { "action": "expect_from_bridge", "expectRegex": "^\\(0\\.001111\\)$" }
+  ]
+}

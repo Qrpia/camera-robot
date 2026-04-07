@@ -1,0 +1,27 @@
+{
+  "name": "transport-fragmentation",
+  "cameraListenIp": "127.0.0.1",
+  "cameraListenPort": 18500,
+  "bridgeListenIp": "127.0.0.1",
+  "bridgeListenPort": 12021,
+  "cameraScript": [
+    { "action": "expect_from_bridge", "expectRegex": "^PW,1,6$" },
+    { "action": "send_to_bridge", "data": "PW\r", "splitAt": 1 },
+    { "action": "send_to_bridge", "data": "+12.345\r", "splitAt": 3 },
+    { "action": "expect_from_bridge", "expectRegex": "^PW,1,4$" },
+    { "action": "send_to_bridge", "data": "PW\r+1.111 -2.222\r", "splitAt": 4 },
+    { "action": "expect_from_bridge", "expectRegex": "^PW,1,3$" },
+    { "action": "send_to_bridge", "data": "PW\r1\r", "splitAt": 2 }
+  ],
+  "robotScript": [
+    { "action": "connect" },
+    { "action": "send_to_bridge", "data": "Offset1_Request\n", "splitAt": 6 },
+    { "action": "expect_from_bridge", "expectRegex": "^\\(0\\.012345\\)$" },
+    { "action": "send_to_bridge", "data": "Start_Measurement\nGap_Width\n", "splitAt": 18 },
+    { "action": "expect_from_bridge", "expectRegex": "^\\(0\\.001111\\)$" },
+    { "action": "send_to_bridge", "data": "Offset2_Request\n", "splitAt": 8 },
+    { "action": "expect_from_bridge", "expectRegex": "^\\(-0\\.002222\\)$" },
+    { "action": "send_to_bridge", "data": "Quality_Check\n", "splitAt": 5 },
+    { "action": "expect_from_bridge", "expectRegex": "^\\(1\\)$" }
+  ]
+}
