@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Inserata TCP Bridge
 
 A TCP bridge between a robot and a camera, written in C# (`.NET 8`), with a local simulator for end-to-end testing.
@@ -165,3 +166,7 @@ powershell -ExecutionPolicy Bypass -File .\run-local-tests.ps1
 ```
 
 If you see `All local scenarios passed.`, the project is in a good, commit-ready state.
+=======
+# camera-robot
+Camera robot
+>>>>>>> 936abaebd86172ab625617ba4a3cc3b536b5a0ac
