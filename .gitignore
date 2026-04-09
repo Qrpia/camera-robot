@@ -9,6 +9,7 @@ obj/
 *.suo
 
 # Logs and temp files
+logs/
 *.log
 *.tmp
 *.cache
